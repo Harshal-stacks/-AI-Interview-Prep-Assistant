@@ -172,8 +172,11 @@ The project also demonstrates an important lesson: an AI response is not automat
 
 References
 [1] Google AI for Developers. Gemini API – Models. Model catalogue and model identifiers. https://ai.google.dev/gemini-api/docs/models (accessed 26 November 2026).
+
 [2] Google AI for Developers. Gemini API – Generate content. REST request structure, generateContent endpoint and x-goog-api-key header. https://ai.google.dev/api/generate-content (accessed 26 November 2026).
+
 [3] Google AI for Developers. Build apps in Google AI Studio. Server-side secret handling for Gemini API keys. https://ai.google.dev/gemini-api/docs/aistudio-build-mode (accessed 26 November 2026).
+
 [4] Google AI for Developers. Gemini API – Get started. Current API quickstart and structured-output examples. https://ai.google.dev/gemini-api/docs/get-started (accessed 26 November 2026).
 Appendix
 
