@@ -165,12 +165,14 @@ Support code-answer execution in a secure sandbox for programming questions.
 Add citations or source links to factual explanations where available.
 Improve mock interview state so follow-up questions adapt to previous answers.
 
-10. Conclusion
+9. Conclusion
+
 INTERVIEW OS demonstrates how Generative AI and prompt engineering can be applied to a practical student problem. The prototype brings technical question generation, sample answers, follow-up questions, mock interview feedback and prompt experiments into a single browser interface. It uses HTML, CSS and JavaScript for the user experience and Google Gemini for content generation.
 The project also demonstrates an important lesson: an AI response is not automatically reliable.
 
 
 References
+
 [1] Google AI for Developers. Gemini API – Models. Model catalogue and model identifiers. https://ai.google.dev/gemini-api/docs/models (accessed 26 November 2026).
 
 [2] Google AI for Developers. Gemini API – Generate content. REST request structure, generateContent endpoint and x-goog-api-key header. https://ai.google.dev/api/generate-content (accessed 26 November 2026).
