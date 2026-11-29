@@ -9,7 +9,7 @@ Project ID: 150096726036
 HTML5  ·  CSS3  ·  JavaScript  ·  Google Gemini API
 Submitted: 26 November 2026
 
-Executive Summary:
+Executive Summary:
  
 INTERVIEW OS is a browser-based AI Interview Preparation Assistant designed to help computer science students prepare for technical interviews. The prototype combines a question generator, mock interview workflow, prompt-engineering laboratory, activity dashboard and project information page. It uses Google Gemini through the REST generateContent endpoint to produce technical questions, sample answers, follow-up questions and written feedback.
 
