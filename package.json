@@ -1,0 +1,14 @@
+{
+  "name": "interview-os",
+  "version": "2.0.0",
+  "description": "Interview OS - AI interview preparation assistant (Gemini)",
+  "main": "server.js",
+  "private": true,
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "engines": {
+    "node": "20.x"
+  }
+}
