@@ -1,95 +1,83 @@
 # Interview OS - AI Interview Preparation Assistant
 
-Frontend (HTML/CSS/JS) on **GitHub Pages** + backend (Node/Express) on **Render** + **Google Gemini API**.
+One small Node.js app: it serves the website AND talks to Google Gemini.
+Deploy it once on **Render** (code stored on **GitHub**). No GitHub Pages, no CORS, no extra config.
 
 ```
-Browser (GitHub Pages)  --->  Render backend (holds GEMINI_API_KEY)  --->  Gemini API
+Browser  --->  Render (server.js, holds GEMINI_API_KEY)  --->  Gemini API
 ```
-
-The API key is stored only as an environment variable on Render. It is never in the
-frontend code or in GitHub.
 
 ## Folder structure
 ```
 interview-os/
-├── frontend/              <- deployed to GitHub Pages
-│   ├── index.html
-│   ├── style.css
-│   ├── app.js
-│   └── config.js          <- put your Render URL here
-├── backend/               <- deployed to Render
-│   ├── server.js
-│   ├── package.json
-│   └── .env.example
-├── .github/workflows/deploy-frontend.yml
-├── render.yaml
-└── .gitignore
+├── server.js        <- backend (no npm dependencies)
+├── package.json
+├── render.yaml      <- optional one-click Render setup
+├── .env.example
+├── .gitignore
+└── public/          <- frontend
+    ├── index.html
+    ├── style.css
+    └── app.js
 ```
+`package.json` and `server.js` must be at the TOP level of your GitHub repo (not inside a subfolder).
 
-## Step 0 - Get a NEW Gemini API key (important)
-The key that was inside the original `aitoolsproject1.js` was visible in plain text.
-Treat it as leaked: open https://aistudio.google.com/apikey, delete it and create a new one.
+## 1. Get a new Gemini API key
+https://aistudio.google.com/apikey -> Create API key.
+Delete any older key that was ever pasted into code or chat.
 
-## Step 1 - Run locally (optional)
+## 2. Run on your computer (optional)
 ```bash
-cd backend
-npm install
-cp .env.example .env        # Windows: copy .env.example .env
-# edit .env and paste your new key into GEMINI_API_KEY
-npm start                   # http://localhost:3000
+cp .env.example .env      # Windows: copy .env.example .env
+# open .env and paste your key after GEMINI_API_KEY=
+npm start
 ```
-Then serve `frontend/` with any static server, for example the VS Code "Live Server"
-extension (port 5500) or `npx serve frontend`. On localhost the frontend automatically
-uses `http://localhost:3000`. If you use a different port, add that origin to
-`ALLOWED_ORIGINS` in `.env`.
+Open http://localhost:3000
 
-## Step 2 - Push to GitHub
+## 3. Put it on GitHub
+Upload the CONTENTS of this folder to the root of your repo (so `server.js` is visible on the repo's first page).
 ```bash
-cd interview-os
 git init
 git add .
 git commit -m "Interview OS"
 git branch -M main
-git remote add origin https://github.com/YOUR-USERNAME/interview-os.git
+git remote add origin https://github.com/YOUR-USERNAME/YOUR-REPO.git
 git push -u origin main
 ```
-Check that `.env` is NOT in the repository (it is listed in `.gitignore`).
+Never upload `.env` (it is already in `.gitignore`).
 
-## Step 3 - Deploy the backend on Render
-1. Go to https://render.com -> **New +** -> **Web Service** -> connect your GitHub repo.
-   (Alternative: **New +** -> **Blueprint**, which reads `render.yaml`.)
-2. Settings:
-   - **Root Directory:** `backend`
-   - **Build Command:** `npm install`
-   - **Start Command:** `npm start`
-   - **Health Check Path:** `/api/health`
-   - **Instance type:** Free
-3. Under **Environment**, add:
-   - `GEMINI_API_KEY` = your new key
-   - `GEMINI_MODEL` = `gemini-2.5-flash`
-   - `ALLOWED_ORIGINS` = `https://YOUR-GITHUB-USERNAME.github.io`
-     (only the origin - no `/interview-os` path and no trailing slash)
-4. Deploy, then open `https://YOUR-SERVICE.onrender.com/api/health`. You should see
-   `{"status":"ok", ... "keyConfigured":true}`.
+## 4. Deploy on Render
+Render dashboard -> **New +** -> **Web Service** -> pick your repo, then:
 
-## Step 4 - Deploy the frontend on GitHub Pages
-1. Edit `frontend/config.js` and set `BACKEND_URL` to your Render URL. Commit and push.
-2. In the GitHub repo: **Settings -> Pages -> Source: GitHub Actions**.
-3. The workflow runs on every push to `main`. Your site will be at
-   `https://YOUR-USERNAME.github.io/interview-os/`.
+| Setting | Value |
+|---|---|
+| Language | Node |
+| Branch | main |
+| Root Directory | *(leave EMPTY)* |
+| Build Command | `npm install` |
+| Start Command | `npm start` |
+| Instance Type | Free |
+
+Environment variables (Environment tab):
+
+| Key | Value |
+|---|---|
+| `GEMINI_API_KEY` | your new key |
+| `GEMINI_MODEL` | `gemini-2.5-flash` |
+| `NODE_VERSION` | `20` |
+
+Click **Create Web Service**. When it says "Live", open your `https://....onrender.com` URL.
+Check `https://....onrender.com/api/health` -> should show `"keyConfigured":true`.
 
 ## Notes
-- **Cold starts:** on Render's free plan the server sleeps after ~15 minutes idle; the first
-  request can take up to a minute. The sidebar shows "Waking up server...".
-- **Rate limit:** 20 requests per minute per IP (change in `backend/server.js`).
-- **Quota errors:** the free Gemini tier has daily/minute limits; the app shows a friendly message.
-- **Changing the model:** set `GEMINI_MODEL` on Render, no code change needed.
+- Free Render services sleep after ~15 min idle; the first load can take about a minute.
+- The server limits each visitor to 20 AI requests per minute.
+- To change the AI model, edit `GEMINI_MODEL` on Render (no code change).
 
 ## Troubleshooting
-| Symptom | Fix |
+| Message | Fix |
 |---|---|
-| "Server unreachable" | Backend asleep (wait ~1 min) or wrong `BACKEND_URL` |
-| "This website is not allowed to use the API" | `ALLOWED_ORIGINS` doesn't exactly match your site origin |
-| "Gemini rejected the request" | Wrong/expired `GEMINI_API_KEY` or model name |
+| Build: "Could not read package.json" | `package.json` is not at the repo root, or Root Directory is not empty |
 | "API key missing" in sidebar | `GEMINI_API_KEY` not set on Render |
-| Page has no styling on GitHub Pages | Make sure files are in `frontend/` and Pages source is GitHub Actions |
+| "Gemini rejected the request" | Wrong/expired key, or invalid `GEMINI_MODEL` |
+| "quota or rate limit reached" | Free Gemini limit hit; wait a bit |
