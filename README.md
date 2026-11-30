@@ -63,7 +63,7 @@ Environment variables (Environment tab):
 | Key | Value |
 |---|---|
 | `GEMINI_API_KEY` | your new key |
-| `GEMINI_MODEL` | `gemini-2.5-flash` |
+| `GEMINI_MODEL` | `gemini-3.8-flash` |
 | `NODE_VERSION` | `20` |
 
 Click **Create Web Service**. When it says "Live", open your `https://....onrender.com` URL.
